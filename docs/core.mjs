@@ -84,7 +84,12 @@ export function analyze(verb,results,region,simulate){
    if(verb==='abolir')actual=regular;
    // DPD correction: sobrescrito is the licensed participle.
    if(verb==='sobrescribir'){
+     const fix=s=>typeof s==='string'?[...new Set(s.replace(/\bsobrescripto\b|\bsobrescribido\b/g,'sobrescrito').split('/'))].join('/'):s;
      actual={...actual,Impersonal:{...actual.Impersonal,Participio:'sobrescrito'}};
+     for(const row of ROWS.filter(x=>COMPOUNDS.has(x.id)&&x.mood!=='Impersonal')){
+       actual[row.mood]={...actual[row.mood]};
+       for(const key of row.keys)if(Array.isArray(actual[row.mood][key]))actual[row.mood][key]=actual[row.mood][key].map(fix);
+     }
    }
    const participles=variants(actual.Impersonal?.Participio),expectedPart=variants(regular.Impersonal?.Participio);
    const pTags=new Set();

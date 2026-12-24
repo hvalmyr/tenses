@@ -10,7 +10,7 @@ The app imports the exact npm release `@jirimracek/conjugate-esp@2.3.6` through 
 - 23 tense/form views, three address profiles, English/Russian/Spanish UI.
 - The default mode excludes regular verbs and spelling-only changes; optional wider coverage includes gaps and spelling/prosody.
 - Count and CSV selection share one predicate, with distinct canonical lemmas.
-- English/Russian learning glosses are bundled for a subset of frequent verbs. The full Wiktionary article senses are loaded on demand, with revision links, status and source attribution. Missing entries remain missing; neither the dictionary coverage nor the linguistic analysis is a complete audit.
+- English/Russian learning glosses are bundled for a subset of frequent verbs. Up to five Wiktionary article senses are loaded for visible cards without bundled glosses or when a card is opened, with revision links, status and source attribution. Missing entries remain missing; neither the dictionary coverage nor the linguistic analysis is a complete audit.
 - Derivation metadata is explicitly incomplete. A conjugation model is not a family root.
 - A few high-confidence corrections are encoded (abolir, sobrescribir); the previous release audit is not imported. Categories are automated heuristics, not an exhaustive taxonomy verified against RAE.
 - No build or Actions workflow is required; the browser needs network access to the library CDN and to Wiktionary for dictionary requests.
