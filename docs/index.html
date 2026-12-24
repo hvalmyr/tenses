@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tenses — Spanish Verb Atlas</title><style>
+:root{color-scheme:light dark;font-family:Inter,system-ui,-apple-system,Arial,sans-serif}body{max-width:980px;margin:0 auto;padding:36px 20px;line-height:1.55}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,44px);margin:18px 0 4px}a{color:inherit}select,input{font:inherit;border:1px solid #9997;border-radius:8px;padding:8px 12px;background:transparent;color:inherit}.note{border-left:3px solid #888;padding:8px 15px;background:#8881;margin:24px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #9994}th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}td:first-child{font-family:ui-monospace,monospace;font-size:12px;opacity:.65}.muted{opacity:.7}.links{display:flex;gap:18px;flex-wrap:wrap}footer{margin-top:42px;font-size:13px;opacity:.7}@media(max-width:550px){td:first-child{display:none}th:first-child{display:none}}
+</style></head>
+<body><header><strong>Tenses / Atlas</strong><label><span id="langLabel">Язык</span> <select id="lang"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option></select></label></header>
+<h1 id="title">Атлас испанских глаголов</h1>
+<p class="muted" id="subtitle"></p>
+<div class="note" role="status" id="status"></div>
+<nav class="links"><a href="https://verbo-spanish-atlas-hvm-2026.fragrantbean2048.chatgpt.site/" id="atlasLink"></a><a href="https://github.com/hvalmyr/tenses" id="sourceLink">GitHub</a></nav>
+<h2 id="tenseTitle"></h2>
+<p id="tenseNote" class="muted"></p>
+<input id="search" type="search" autocomplete="off" style="width:min(100%,400px)" aria-label="Search">
+<table><thead><tr><th>ID</th><th id="esLabel">Español</th><th id="localizedLabel">Перевод</th></tr></thead><tbody id="rows"></tbody></table>
+<footer id="foot"></footer>
+<script type="module">
+import {UI,TENSE_LABELS,t} from "./i18n.js";
+const messages={
+ ru:{subtitle:"Каталог названий времён и форм на трёх языках",status:"Эта страница — промежуточный модуль локализации, а не полный атлас. Исходная классификация 10 567 глаголов и двуязычные словарные значения ещё не перенесены в GitHub.",atlas:"Открыть исходный полный атлас",title:"Времена и формы",note:"23 формы, согласованные со спецификацией. Поиск работает по названиям всех трёх языков.",foot:"Словарный импортёр находится в репозитории. Неподтверждённые значения глаголов не подставляются автоматически."},
+ en:{subtitle:"Spanish tense and form labels in three languages",status:"This page is a localization staging module, not the complete atlas. The original classification of 10,567 verbs and bilingual dictionary meanings are not yet imported into GitHub.",atlas:"Open the original complete atlas",title:"Tenses and forms",note:"23 forms from the approved specification. Search matches names in all three languages.",foot:"The dictionary importer is in the repository. Missing verb definitions are never fabricated."},
+ es:{subtitle:"Nombres de tiempos y formas en tres idiomas",status:"Esta página es un módulo preliminar de localización, no el atlas completo. La clasificación original de 10 567 verbos y las definiciones bilingües aún no se han importado a GitHub.",atlas:"Abrir el atlas completo original",title:"Tiempos y formas",note:"23 formas de la especificación. La búsqueda funciona en los tres idiomas.",foot:"El importador de diccionario está en el repositorio. No se inventan definiciones que falten."}
+};
+let lang=localStorage.getItem("atlas-lang")||"ru";if(!UI[lang])lang="ru";document.querySelector("#lang").value=lang;
+const set=(id,value)=>document.getElementById(id).textContent=value;
+function render(){const m=messages[lang];document.documentElement.lang=lang;set("title",t("title",lang));set("langLabel",t("language",lang));set("subtitle",m.subtitle);set("status",m.status);set("atlasLink",m.atlas);set("tenseTitle",m.title);set("tenseNote",m.note);set("localizedLabel",{ru:"Русский",en:"English",es:"Español"}[lang]);set("foot",m.foot);document.getElementById("search").placeholder=t("search",lang);const q=document.getElementById("search").value.toLocaleLowerCase();const tb=document.getElementById("rows");tb.replaceChildren();for(const r of TENSE_LABELS){if(![r.id,r.es,r.en,r.ru].some(x=>x.toLocaleLowerCase().includes(q)))continue;const tr=document.createElement("tr");for(const v of [r.id,r.es,r[lang]]){const td=document.createElement("td");td.textContent=v;tr.append(td)}tb.append(tr)}}
+document.querySelector("#lang").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("atlas-lang",lang);render()});document.querySelector("#search").addEventListener("input",render);render();
+</script></body></html>
