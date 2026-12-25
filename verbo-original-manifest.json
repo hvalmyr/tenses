@@ -1,0 +1,347 @@
+{
+  "export_title": "Verbo — Spanish Verb Atlas original source export",
+  "export_kind": "source snapshot from exact deployed commit",
+  "site_url": "https://verbo-spanish-atlas-hvm-2026.fragrantbean2048.chatgpt.site/",
+  "project_id": "appgprj_6b2cc219a2f08191a1a4fc9202faf140",
+  "deployed_version_number": 2,
+  "deployed_version_id": "appgprj_6b2cc219a2f08191a1a4fc9202faf140~appgver_ef97edc2846c8191be8a2b4cd57d8793",
+  "deployment_id": "appgdep_6b2cd3e5056081919d71770ffb830836",
+  "deployment_status": "succeeded",
+  "source_commit_sha": "565b1b1959d39f642b02f72f14ec50f52a8c463c",
+  "platform_source_snapshot": {
+    "format": "tar",
+    "sha256": "a57b4ec9eddd7419db73c808fc99c0b385f5e65482bc007e878e2b6ffdff767e",
+    "size_bytes": 9000960,
+    "file_count": 11
+  },
+  "dataset_counts": {
+    "source_entries": 14456,
+    "canonical_lemmas": 10567,
+    "models": 97,
+    "grammatical_views": 23,
+    "address_profiles": 3,
+    "irregularity_and_restriction_categories": 38,
+    "classified_lemma_view_address_masks": 729123,
+    "generated_evidence_records": 4787594,
+    "reviewed_base_lemmas": 69,
+    "reviewed_derived_family_members": 205,
+    "unresolved_derivation_assignments": 10293,
+    "normative_corrections": 11
+  },
+  "verification_record": {
+    "status": "pass",
+    "checks_passed": 9,
+    "checks_failed": 0,
+    "recorded_at": "2026-12-24T08:11:06.166Z",
+    "source": "data/audit/release-checks.json"
+  },
+  "runtime_storage": {
+    "d1_bindings": [],
+    "tables": [],
+    "runtime_database_records_exported": false,
+    "stored_runtime_files_exported": false,
+    "note": "No live D1 database binding or tables were present. No R2 binding was declared in the deployment source manifest."
+  },
+  "missing_expected_files": [
+    {
+      "path": "package.json (project root)",
+      "detail": "No root npm package manifest exists. The pinned upstream dependency has its own package.json and package-lock.json under data/sources/conjugate-esp/package/."
+    },
+    {
+      "path": "root package lockfile",
+      "detail": "No project-root package lockfile exists. The vendored upstream package lockfile is included."
+    },
+    {
+      "path": "separate src/components or public asset tree",
+      "detail": "The deployed application is a static bundle in dist/ with app.js, runtime.js, engine.js, index.html and styles.css. No separate component source tree or standalone asset directory exists in this commit."
+    },
+    {
+      "path": "tests/ directory and root npm test script",
+      "detail": "There is no dedicated tests/ directory or root npm test script. The tracked verification entry points and recorded checks are included."
+    }
+  ],
+  "build_instructions": "See README.md. From the project root, install the pinned local dependency with: npm ci --ignore-scripts --omit=dev --no-audit --no-fund --prefix data/sources/conjugate-esp/package. Then run: node scripts/build-data.cjs; node verify.mjs; node scripts/verify-classifier.cjs; node scripts/verify-full.cjs. Serve dist/ as a static directory. The source includes the Sites project manifest with the original project ID. No credential values are included.",
+  "archive_contents": {
+    "source_files": 55,
+    "generated_files_in_zip": [
+      "EXPORT-MANIFEST.json"
+    ],
+    "source_file_manifest": [
+      {
+        "path": ".gitignore",
+        "size_bytes": 45,
+        "sha256": "c15801ad9033f723da04ad70a4197b6a244d45aa8e4e271edfe3f30feec3df18"
+      },
+      {
+        "path": ".openai/hosting.json",
+        "size_bytes": 106,
+        "sha256": "960ad07edb64ce476b7bb57f91da6e49ba896a0379f042f516b4360ec03a4135"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 5846,
+        "sha256": "b91c6f597accfae2f99c131c627b596d683ec00c54ea92f1b94f1d3461f796d4"
+      },
+      {
+        "path": "data/audit/browser-preview.json",
+        "size_bytes": 1936,
+        "sha256": "30875945a7e6d3b9c9d93a600f5c106201c54816d683332eade2684cf189a87b"
+      },
+      {
+        "path": "data/audit/classifier-coverage.json",
+        "size_bytes": 6934,
+        "sha256": "aa73daa039e673694ffb75fd104d67734617092fd4ddc921e1e7faff1f77586b"
+      },
+      {
+        "path": "data/audit/full-inventory.json",
+        "size_bytes": 150318,
+        "sha256": "e2902f2b6afc4057992087044eedd251b654269628ae62fd2dae12f2e2a6ff77"
+      },
+      {
+        "path": "data/audit/release-checks.json",
+        "size_bytes": 7822,
+        "sha256": "9c6642793de7334916a857538cdf517201e8509c6072c3ca987eb8d553755021"
+      },
+      {
+        "path": "data/derivations.json",
+        "size_bytes": 247974,
+        "sha256": "b3abe1287b8cd263f1ae95a9d7797a517910bebfd751d3e0aa560b35220516b1"
+      },
+      {
+        "path": "data/model-taxonomy.json",
+        "size_bytes": 27264,
+        "sha256": "15e9ea805e1c9beef5156a9f8e11cd09e8eefcdd06de104188da27151662b435"
+      },
+      {
+        "path": "data/seed-metadata.json",
+        "size_bytes": 5362,
+        "sha256": "b2f251c18773dab43bde486e52701284e8e3f5a36103ed96714007da3c038230"
+      },
+      {
+        "path": "data/sources/conjugate-esp/jirimracek-conjugate-esp-2.3.6.tgz",
+        "size_bytes": 79344,
+        "sha256": "30fd09c7e2a9977608c59719f5e623fda6fe82d3a91c466bd439342d4caff777"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/LICENSE",
+        "size_bytes": 1153,
+        "sha256": "7a5e315ed7ec4c66a1f06907ea9711feb3d06b9fb61a794221a78347e3e93b1e"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/README.md",
+        "size_bytes": 7153,
+        "sha256": "6c36e16e144381e8fdd2352c15b1d4b461d72ba5afe5adcf1b72b6bbcb39f637"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/data/definitions.json",
+        "size_bytes": 339753,
+        "sha256": "ac4ef2957cd4bed9c38a3ac9feaa10a3ab2e1b59ae1c6220c505b5955073def5"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/index.d.ts",
+        "size_bytes": 182,
+        "sha256": "c3c4f1611164841178ed66ca00dab5e2a99ae65137af301d152d3e39db06de21"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/index.js",
+        "size_bytes": 309,
+        "sha256": "d57c80083ec1ebcb3024322f106b95a3377dec2c4f91fd4410a4b6c2662547ef"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/armodels.d.ts",
+        "size_bytes": 6570,
+        "sha256": "b04e945f6a9b23aee3404a02efc8f99b9365523dc8c16bab0fa90d3b2a4aa78f"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/armodels.js",
+        "size_bytes": 22397,
+        "sha256": "08423a1ed421bbc8a07b303badd7f086464000dcd30781df00eda10ecb69d9eb"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/basemodel.d.ts",
+        "size_bytes": 3759,
+        "sha256": "cc953fad84d96a8bc7cf4f5d567edd044e5c8a50a4aef321645bc50f3c8fe897"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/basemodel.js",
+        "size_bytes": 22053,
+        "sha256": "8223928c2fbec8e2043882da4f16156cb5dbde0f03bc41ead4309d4c117592ee"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/conjugator.d.ts",
+        "size_bytes": 1180,
+        "sha256": "dabdb20964237f4f222e740fab815cc673174ce2f57ae91fea88c28f0449a11a"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/conjugator.js",
+        "size_bytes": 7290,
+        "sha256": "0a51373f7d5d1c6be364793ed275725f631e99fbc798c0d186fb527b5cdd9072"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/ermodels.d.ts",
+        "size_bytes": 9774,
+        "sha256": "b5ca87ba2eb2794244b890e8be8009efe9eed4c928f48a57965325e18af3461f"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/ermodels.js",
+        "size_bytes": 45827,
+        "sha256": "a9b31f0df56603d50f650cf5171eeb525571e794f7ccbd844b8b4cee83eae731"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/factory.d.ts",
+        "size_bytes": 336,
+        "sha256": "4cc8536bc648d663c6bcde677ddd2c3e2643724dc955885a2c795cd0c9af6486"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/factory.js",
+        "size_bytes": 2091,
+        "sha256": "cfae0534867bcf3aeaed8bac66c766dfe08f11cf82f40223cf2ce1e56fccbcb3"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/irmodels.d.ts",
+        "size_bytes": 13829,
+        "sha256": "2584a9009f6d0c5ec4819cd1653a2b983856cf6dcc573fe2d5f7058172cd4164"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/irmodels.js",
+        "size_bytes": 52030,
+        "sha256": "9daeb2b9d9a6ce9ce474ae0a0373272231baf2f07222c40df087a46bf5f3404b"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/stringutils.d.ts",
+        "size_bytes": 692,
+        "sha256": "2b0e24c0de1b3bf9c24898d3de479b2c692efece75b59f3dc0e73cecc8138a39"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/stringutils.js",
+        "size_bytes": 7219,
+        "sha256": "3c111bf11b74812a6751175b2f149033c049f9ad44d212aa038176cd60103612"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/types.d.ts",
+        "size_bytes": 1468,
+        "sha256": "a1b42c36afdeb3ec4dad1fd44058b1ec436a51aa0183ce32ff0e753df46736dd"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/dist/lib/types.js",
+        "size_bytes": 110,
+        "sha256": "b0d2bc4142d0c62d43f996aaeb64f22c4889ac853f8a3765758b505d972d0149"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/package-lock.json",
+        "size_bytes": 275580,
+        "sha256": "3eca7ee7d352de1e92d4d3512d351816d995ac1bc212f31563012936aa2546ca"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/package.json",
+        "size_bytes": 1379,
+        "sha256": "24d23ac1af6013c30a97c956c6f1402231a5b6508a80ddef7c97f9efa3ae6ab0"
+      },
+      {
+        "path": "data/sources/conjugate-esp/package/tsconfig.json",
+        "size_bytes": 5977,
+        "sha256": "764fcdd6911e4ecaf2bdc5beabe5dddac8e48077a217aac40d3769afb3264305"
+      },
+      {
+        "path": "data/sources/wordkers/acquisition-audit.json",
+        "size_bytes": 2102,
+        "sha256": "75d604495872b8edfa169796d360956e8740e5682621ab2465f0c828e773b3e3"
+      },
+      {
+        "path": "data/taxonomy-base.json",
+        "size_bytes": 22554,
+        "sha256": "82107c94b8b49da76f06e7a9e085ee529addfefb98f4d6e4301f2f7a4bf8af37"
+      },
+      {
+        "path": "data-spec.md",
+        "size_bytes": 9732,
+        "sha256": "e279f4af26ece9ad8213068ec3672d3f146b96bbb3084a26861f5875a0f1fa79"
+      },
+      {
+        "path": "dist/app.js",
+        "size_bytes": 37824,
+        "sha256": "59507c5761be97188b9753fc722669206906472731c992a666ad2837a835bf2b"
+      },
+      {
+        "path": "dist/data-licenses.txt",
+        "size_bytes": 12881,
+        "sha256": "3b3baa0fd4b46b27a4dd8c1e2b54c8cc71b242f588b4897adc1015f7b1d2462e"
+      },
+      {
+        "path": "dist/data.js",
+        "size_bytes": 7499131,
+        "sha256": "f5b6195bba8734892d09c5602d16f1dfcbb71b2120cc6d42c4e22d1a89c13b56"
+      },
+      {
+        "path": "dist/engine.js",
+        "size_bytes": 18506,
+        "sha256": "0640285b5e9395cded6754b60ee2843ec7d7b1ee65fa0f0b97df65ff8513b634"
+      },
+      {
+        "path": "dist/index.html",
+        "size_bytes": 5652,
+        "sha256": "24a8d64de7700ef646eb83f958e3606e2c88cba3718614dd5f0d60e6200a7c8e"
+      },
+      {
+        "path": "dist/inventory.csv",
+        "size_bytes": 892102,
+        "sha256": "e223af80e6b308ca42ee3f6a5e57be4fa4dfd2e7e912141f2b3bbf556433c395"
+      },
+      {
+        "path": "dist/matrix-counts.csv",
+        "size_bytes": 245417,
+        "sha256": "8a09b76ea6289c574d0ead0be1daaf19560c33a6bcc9a1f9bb49778850bcd3c0"
+      },
+      {
+        "path": "dist/runtime.js",
+        "size_bytes": 237182,
+        "sha256": "ee880c00ca0dcd51d5367b56e638623884c6d6acb37da21b56667b91f2141d26"
+      },
+      {
+        "path": "dist/source-manifest.json",
+        "size_bytes": 5378,
+        "sha256": "ae8cba465f9c31256935985ec5521dc8c1db75dfd26f089032dbea0169777d54"
+      },
+      {
+        "path": "dist/styles.css",
+        "size_bytes": 35051,
+        "sha256": "c54223de6aedd5ca46ad9922241ca5addda2378ba428c98123627c96c28c77ed"
+      },
+      {
+        "path": "scripts/build-data.cjs",
+        "size_bytes": 14656,
+        "sha256": "b19918d6dd8ad0aa686be027e5d4079679098415ac55f5b59310bc66aefe72e4"
+      },
+      {
+        "path": "scripts/classify.cjs",
+        "size_bytes": 27138,
+        "sha256": "ef97c6aa53a8fcc271c6d5377593f43391c84971f7cdc8573ba58d3b18732805"
+      },
+      {
+        "path": "scripts/runtime-core.cjs",
+        "size_bytes": 18939,
+        "sha256": "2dfa6d4d6031a667d8871a46691dab1cc067ea82e4198f8e41632534f79b189c"
+      },
+      {
+        "path": "scripts/verify-classifier.cjs",
+        "size_bytes": 13252,
+        "sha256": "cc3c8e2865e35c9f8a53c2621509b966ce2fc91a9841d4b9ba3bb851974a87de"
+      },
+      {
+        "path": "scripts/verify-full.cjs",
+        "size_bytes": 19212,
+        "sha256": "cb7b5caf1b2a594914c1086d125883ce7584e5e531bb774948535407bb621c73"
+      },
+      {
+        "path": "spec.md",
+        "size_bytes": 21613,
+        "sha256": "d0753aaf33e8e355e072db769111e35a38c2c81e277dfd1beac21170903ab4a4"
+      },
+      {
+        "path": "verify.mjs",
+        "size_bytes": 10013,
+        "sha256": "b27caa22e229daab7a1744763d1bdaf1c5b842b2e46a1c09c343c7d52bb9baa1"
+      }
+    ]
+  }
+}

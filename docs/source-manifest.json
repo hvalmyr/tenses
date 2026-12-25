@@ -1,0 +1,121 @@
+{
+  "title": "Spanish verb atlas · full source inventory",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "taxonomyVersion": "1.0.0",
+  "status": "source-complete",
+  "updatedAt": "2026-12-24",
+  "sourceEntries": 14456,
+  "canonicalLemmaCount": 10567,
+  "modelCount": 97,
+  "sourceVersion": "conjugate-esp 2.3.6",
+  "sourceDate": "2021-01-03",
+  "description": "All lexical entries in the pinned source, normalized and classified across 23 views and three address profiles.",
+  "coverageNote": "Every source entry and active template is included. Counts are exact for this explicitly enumerated inventory and classification rules. A 2021 lexicon does not claim to contain every later neologism, regional lexeme or historical verb.",
+  "classificationNote": "Complete deterministic classification of the pinned source models, with targeted RAE/ASALE corrections. This is not an independent normative review of every lemma or source variant.",
+  "scopeNote": "2010 orthography; Spain tú/vosotros, American tú/ustedes, and Rioplatense vos with tuteante subjunctive. Source alternatives are retained unless a documented correction supersedes them. Their finer country/register distribution is not comprehensively resolved.",
+  "countUnit": "canonical reporting lemma",
+  "canonicalization": "Fold a pronominal entry into the bare lemma only when both exist. Retain exclusively pronominal lemmas. Source variants and senses never multiply the count.",
+  "denominatorPolicy": "Percentages are a share of the filtered lexical inventory, including restricted verbs, not a share of available conjugation slots.",
+  "derivationPolicy": "Conjugation model is separate from lexical ancestry. Only documented or explicitly audited base/family assignments are labeled; the remainder is unresolved and shown separately.",
+  "cefrPolicy": "Unassigned unless independently sourced; no guessed CEFR labels.",
+  "corrections": [
+    {
+      "lemma": "abolir",
+      "description": "Removed the obsolete restricted alternative; contemporary abolir is fully regular.",
+      "sourceId": "rae-abolir"
+    },
+    {
+      "lemma": "haber",
+      "description": "Existential present hay is separate from auxiliary ha. Historical direct imperatives are excluded.",
+      "sourceId": "rae-haber"
+    },
+    {
+      "lemma": "soler",
+      "description": "Rare compounds retained; future, conditional and commands remain unavailable.",
+      "sourceId": "rae-soler"
+    },
+    {
+      "lemma": "estar",
+      "description": "Singular affirmative command estate is displayed with its pronominal construction restriction.",
+      "sourceId": "rae-estar"
+    },
+    {
+      "lemma": "erguir",
+      "description": "Corrected vos command to erguí / erguite.",
+      "sourceId": "rae-erguir"
+    },
+    {
+      "lemma": "sobrescribir",
+      "description": "Only sobrescrito is retained; source sobrescripto is excluded by current DPD guidance.",
+      "sourceId": "rae-sobrescribir"
+    },
+    {
+      "lemma": "balbucir",
+      "description": "Missing yo present and simple present-subjunctive slots stay gaps; replacements from balbucear remain a separate lemma.",
+      "sourceId": "rae-balbucir"
+    },
+    {
+      "lemma": "ir",
+      "description": "Rioplatense commands use andá / andate.",
+      "sourceId": "voseo"
+    },
+    {
+      "lemma": "ir / irse",
+      "description": "Accepted exhortative vamos / vámonos and colloquial vosotros iros are retained only in the command view.",
+      "sourceId": "rae-ir"
+    },
+    {
+      "lemma": "All commands",
+      "description": "Usted/ustedes slots completed from formal-address paradigms; structural first-person-singular gaps excluded.",
+      "sourceId": "models"
+    },
+    {
+      "lemma": "Compound forms",
+      "description": "All source-licensed -to/-pto and double-participle alternatives retained in compounds.",
+      "sourceId": "conjugate-esp"
+    }
+  ],
+  "sourceLicense": "MIT",
+  "sourceAttribution": "Copyright (c) 2020 Jiri Mracek; Automation Controls & Engineering, Colorado LLC.",
+  "downloads": {
+    "inventory": "inventory.csv",
+    "counts": "matrix-counts.csv",
+    "manifest": "source-manifest.json",
+    "licenses": "data-licenses.txt"
+  },
+  "assessmentCount": 729123,
+  "generatedEvidenceRecords": 4787594,
+  "derivationCounts": {
+    "base": 69,
+    "derived": 205,
+    "unresolved": 10293
+  },
+  "layerCounts": {
+    "morphology": 974,
+    "phonology": 358,
+    "orthography": 1974,
+    "availability": 112
+  },
+  "source": {
+    "name": "@jirimracek/conjugate-esp",
+    "version": "2.3.6",
+    "url": "https://registry.npmjs.org/@jirimracek/conjugate-esp/-/conjugate-esp-2.3.6.tgz",
+    "integrity": "sha512-zMljc/hNojyvDShjhYOBV607WKiU0BRN6/FLwG+BwY3eSqI+Ta3xXDT9dNyFExO+D8KhyMlU5ehry3U3uScNCA==",
+    "archiveSha256": "30fd09c7e2a9977608c59719f5e623fda6fe82d3a91c466bd439342d4caff777",
+    "definitionsSha256": "ac4ef2957cd4bed9c38a3ac9feaa10a3ab2e1b59ae1c6220c505b5955073def5",
+    "license": "MIT"
+  },
+  "normalization": {
+    "sourceEntries": 14456,
+    "canonicalLemmas": 10567,
+    "pairedPronominalEntries": 3889,
+    "exclusivelyPronominal": 548
+  },
+  "classifier": {
+    "sha256": "ef97c6aa53a8fcc271c6d5377593f43391c84971f7cdc8573ba58d3b18732805",
+    "modelCount": 97,
+    "categoryCount": 38
+  },
+  "derivationAuditSha256": "b3abe1287b8cd263f1ae95a9d7797a517910bebfd751d3e0aa560b35220516b1"
+}

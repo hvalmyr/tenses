@@ -1,21 +1,41 @@
-# Tenses — Spanish irregular verb atlas
+# Verbo — Spanish Verb Atlas
 
-A GitHub Pages implementation built independently from the previous private ChatGPT Sites project. The original source bundle was unavailable; the former 10,567-lemma classifications, ancestry audit and normative corrections have not been transferred.
+This repository publishes the recovered Verbo atlas on GitHub Pages. The complete original project is preserved as `verbo-original.zip`, with its per-file manifest and build instructions in `verbo-original-manifest.json`. GitHub Pages serves `docs/`, which matches the original deployed static bundle byte-for-byte.
 
-## Run
-Open the static site in `docs/` with an HTTP server. For GitHub Pages choose **Settings → Pages → Deploy from a branch → main /docs**. Target URL: https://hvalmyr.github.io/tenses/ .
+## Live site
 
-The app imports the exact npm release `@jirimracek/conjugate-esp@2.3.6` through esm.sh (fallback jsDelivr). It checks the source inventory and a tener self-test before displaying automatically calculated counts. It uses the library's regular-simulation factory adapter; if unavailable it explicitly fails closed and displays a limited learning list, not fabricated matrix counts.
+https://hvalmyr.github.io/tenses/
 
-- 23 tense/form views, three address profiles, English/Russian/Spanish UI.
-- The default mode excludes regular verbs and spelling-only changes; optional wider coverage includes gaps and spelling/prosody.
-- Count and CSV selection share one predicate, with distinct canonical lemmas.
-- English/Russian learning glosses are bundled for a subset of frequent verbs. Up to five Wiktionary article senses are loaded for visible cards without bundled glosses or when a card is opened, with revision links, status and source attribution. Missing entries remain missing; neither the dictionary coverage nor the linguistic analysis is a complete audit.
-- Derivation metadata is explicitly incomplete. A conjugation model is not a family root.
-- A few high-confidence corrections are encoded (abolir, sobrescribir); the previous release audit is not imported. Categories are automated heuristics, not an exhaustive taxonomy verified against RAE.
-- No build or Actions workflow is required; the browser needs network access to the library CDN and to Wiktionary for dictionary requests.
+Configure repository Pages to deploy from branch `main`, folder `/docs`. The site's project path is `/tenses/`, and all asset URLs are relative.
 
-## Source and licenses
-Conjugation engine: https://github.com/jirimracek/conjugate-esp — MIT; pinned release 2.3.6. Dictionary requests: English and Russian Wiktionary via MediaWiki Action API, CC BY-SA with article/revision links. Learning glosses are short original editorial translations. RAE conjugation reference: https://www.rae.es/dpd/ayuda/modelos-de-conjugacion-verbal .
+## Original deployed version
 
-The previous complete source-model atlas remains at https://verbo-spanish-atlas-hvm-2026.fragrantbean2048.chatgpt.site/ . This replacement has not been browser-tested in the assistant environment and does not claim matching the old audited counts.
+The archive was recovered from the successful Verbo — Spanish Verb Atlas deployment, version 2, source commit `565b1b1959d39f642b02f72f14ec50f52a8c463c`.
+
+The dataset includes 10,567 canonical lemmas from 14,456 source entries, 97 conjugation models, 23 grammatical views, three address profiles, 38 irregularity and restriction categories, and 11 normative corrections. The source archive includes derivation metadata, tests and audit reports, source files, styles, data, licenses, and the pinned dependency files.
+
+## Rebuild and update the Pages files
+
+Unpack the original project and follow its README:
+
+```sh
+unzip verbo-original.zip
+cd verbo-original
+npm ci --ignore-scripts --omit=dev --no-audit --no-fund --prefix data/sources/conjugate-esp/package
+node scripts/build-data.cjs
+node verify.mjs
+node scripts/verify-classifier.cjs
+node scripts/verify-full.cjs
+```
+
+From the repository root, copy the rebuilt static output to the Pages directory:
+
+```sh
+rm -rf docs
+mkdir docs
+cp -a verbo-original/dist/. docs/
+```
+
+The recovered source project has no root `package.json`. Its pinned dependency manifest and lockfile are inside the archive.
+
+Files outside `docs/` are retained from the existing repository. GitHub Pages serves only the exact recovered bundle in `docs/`.
